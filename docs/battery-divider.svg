@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="860" height="400" fill="#ffffff"/>
+  <text x="430" y="30" text-anchor="middle" font-size="20" font-weight="bold">Battery voltage measurement (IO35, header pin 31)</text>
+  <text x="430" y="52" text-anchor="middle" fill="#555">A 1:2 divider keeps the 4.2 V cell voltage at 2.1 V on the ADC input.</text>
+
+  <!-- battery -->
+  <rect x="40" y="120" width="120" height="170" rx="10" fill="#eef1f4" stroke="#2f3b45" stroke-width="2"/>
+  <text x="100" y="150" text-anchor="middle" font-weight="bold">Li-ion</text>
+  <text x="100" y="168" text-anchor="middle" font-weight="bold">cell</text>
+  <text x="100" y="188" text-anchor="middle" fill="#555" font-size="12">3.0 - 4.2 V</text>
+  <text x="70" y="138" font-weight="bold" fill="#d9363e">+</text>
+  <text x="70" y="282" font-weight="bold">−</text>
+
+  <!-- switch -->
+  <line x1="160" y1="130" x2="230" y2="130" stroke="#d9363e" stroke-width="3"/>
+  <circle cx="234" cy="130" r="4" fill="#222"/>
+  <line x1="236" y1="128" x2="280" y2="108" stroke="#222" stroke-width="3"/>
+  <circle cx="286" cy="130" r="4" fill="#222"/>
+  <text x="260" y="100" text-anchor="middle" font-size="12">power switch</text>
+  <line x1="290" y1="130" x2="520" y2="130" stroke="#d9363e" stroke-width="3"/>
+
+  <!-- board connector -->
+  <rect x="520" y="110" width="140" height="190" rx="10" fill="#e8f3ea" stroke="#2c7a3f" stroke-width="2"/>
+  <text x="590" y="166" text-anchor="middle" font-weight="bold">ESP32 One</text>
+  <text x="590" y="184" text-anchor="middle" fill="#555" font-size="12">PH2.0 battery</text>
+  <text x="590" y="200" text-anchor="middle" fill="#555" font-size="12">connector</text>
+  <text x="530" y="136" font-size="12">BAT+</text>
+  <text x="530" y="285" font-size="12">BAT−</text>
+  <line x1="160" y1="280" x2="520" y2="280" stroke="#222" stroke-width="3"/>
+
+  <!-- divider -->
+  <circle cx="400" cy="130" r="5" fill="#d9363e"/>
+  <line x1="400" y1="130" x2="400" y2="160" stroke="#222" stroke-width="2"/>
+  <rect x="388" y="160" width="24" height="50" fill="#fff" stroke="#222" stroke-width="2"/>
+  <text x="422" y="190" font-size="13">R1 100 kΩ</text>
+  <line x1="400" y1="210" x2="400" y2="230" stroke="#222" stroke-width="2"/>
+  <circle cx="400" cy="230" r="5" fill="#1f6fd1"/>
+  <line x1="400" y1="230" x2="400" y2="250" stroke="#222" stroke-width="2"/>
+  <rect x="388" y="250" width="24" height="24" fill="#fff" stroke="#222" stroke-width="2"/>
+  <line x1="400" y1="274" x2="400" y2="280" stroke="#222" stroke-width="2"/>
+  <text x="422" y="268" font-size="13">R2 100 kΩ</text>
+  <circle cx="400" cy="280" r="5" fill="#222"/>
+
+  <!-- ADC wire -->
+  <line x1="400" y1="230" x2="760" y2="230" stroke="#1f6fd1" stroke-width="3"/>
+  <rect x="700" y="205" width="140" height="70" rx="8" fill="#e8f3ea" stroke="#2c7a3f" stroke-width="2"/>
+  <text x="770" y="232" text-anchor="middle" font-weight="bold">pin 31</text>
+  <text x="770" y="252" text-anchor="middle" font-size="12">IO35 (ADC1_CH7)</text>
+  <text x="560" y="222" text-anchor="middle" font-size="12" fill="#1f6fd1">VBAT / 2</text>
+
+  <!-- ground note -->
+  <text x="300" y="300" text-anchor="middle" font-size="12">GND: header pin 30, 34 or 39</text>
+
+  <text x="430" y="340" text-anchor="middle" font-size="13">Connect the divider on the <tspan font-weight="bold">board side of the switch</tspan>, so it draws no current when switched off.</text>
+  <text x="430" y="360" text-anchor="middle" font-size="13">Current through the divider: about 21 µA. Optional: 100 nF from pin 31 to GND for a steadier reading.</text>
+  <text x="430" y="380" text-anchor="middle" font-size="13">Firmware: PIN_BAT_ADC 35 in src/config.h, then AT*BAT? and AT*BATCAL=&lt;mV&gt; (multimeter, USB unplugged).</text>
+</svg>

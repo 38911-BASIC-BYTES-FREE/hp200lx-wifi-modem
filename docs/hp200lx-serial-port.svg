@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="380" y="32" text-anchor="middle" font-size="20" font-weight="bold">HP 200LX serial port (10-pin, 2 mm pitch)</text>
+  <text x="380" y="54" text-anchor="middle" fill="#555">Pin numbering follows DB-9; pin 10 is the cable shield. The 200LX is a DTE (like a PC).</text>
+
+  <!-- side labels -->
+  <text x="70" y="168" text-anchor="middle" fill="#777" font-size="12">backup battery</text>
+  <text x="70" y="184" text-anchor="middle" fill="#777" font-size="12">IR window</text>
+  <text x="70" y="200" text-anchor="middle" fill="#777" font-size="12">(left)</text>
+  <text x="690" y="176" text-anchor="middle" fill="#777" font-size="12">DC jack</text>
+  <text x="690" y="192" text-anchor="middle" fill="#777" font-size="12">(right)</text>
+
+  <!-- connector body -->
+  <rect x="150" y="90" width="460" height="200" rx="14" fill="#2f3b45"/>
+  <rect x="170" y="110" width="420" height="160" rx="8" fill="#1d252c"/>
+
+  <!-- top row: pins 1..5 -->
+  <g fill="#e8c35a">
+    <rect x="200" y="130" width="36" height="36" rx="4"/>
+    <rect x="280" y="130" width="36" height="36" rx="4"/>
+    <rect x="360" y="130" width="36" height="36" rx="4"/>
+    <rect x="440" y="130" width="36" height="36" rx="4"/>
+    <rect x="520" y="130" width="36" height="36" rx="4"/>
+    <rect x="200" y="214" width="36" height="36" rx="4"/>
+    <rect x="280" y="214" width="36" height="36" rx="4"/>
+    <rect x="360" y="214" width="36" height="36" rx="4"/>
+    <rect x="440" y="214" width="36" height="36" rx="4"/>
+    <rect x="520" y="214" width="36" height="36" rx="4"/>
+  </g>
+  <!-- highlight the three wires used -->
+  <g fill="none" stroke="#d9363e" stroke-width="4">
+    <rect x="278" y="128" width="40" height="40" rx="5"/>
+    <rect x="358" y="128" width="40" height="40" rx="5"/>
+    <rect x="518" y="128" width="40" height="40" rx="5"/>
+  </g>
+  <g text-anchor="middle" font-weight="bold" font-size="15" fill="#1d252c">
+    <text x="218" y="154">1</text><text x="298" y="154">2</text><text x="378" y="154">3</text><text x="458" y="154">4</text><text x="538" y="154">5</text>
+    <text x="218" y="238">6</text><text x="298" y="238">7</text><text x="378" y="238">8</text><text x="458" y="238">9</text><text x="538" y="238">10</text>
+  </g>
+  <g text-anchor="middle" font-size="13" fill="#ffffff">
+    <text x="218" y="124">DCD</text><text x="298" y="124">RxD</text><text x="378" y="124">TxD</text><text x="458" y="124">DTR</text><text x="538" y="124">GND</text>
+    <text x="218" y="266">DSR</text><text x="298" y="266">RTS</text><text x="378" y="266">CTS</text><text x="458" y="266">RI</text><text x="538" y="266">Shield</text>
+  </g>
+
+  <text x="380" y="318" text-anchor="middle">Used by LXModem: <tspan fill="#d9363e" font-weight="bold">2 RxD (into HP), 3 TxD (out of HP), 5 GND</tspan>. Optional: 7 RTS, 8 CTS.</text>
+  <text x="380" y="340" text-anchor="middle" fill="#555" font-size="12">Do not join pin 10 (shield) to pin 5. Check pin 5 = GND with a multimeter before connecting; run SERCTL /W to power the port.</text>
+</svg>

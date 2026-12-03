@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="960" height="420" fill="#ffffff"/>
+  <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold">HP 200LX ↔ MAX3232 ↔ Waveshare ESP32 One</text>
+  <text x="480" y="52" text-anchor="middle" fill="#555">RS-232 levels (±6 V) on the left, 3.3 V TTL on the right. Power the MAX3232 from 3.3 V only.</text>
+
+  <!-- HP block -->
+  <rect x="30" y="90" width="210" height="250" rx="10" fill="#eef1f4" stroke="#2f3b45" stroke-width="2"/>
+  <text x="135" y="118" text-anchor="middle" font-weight="bold">HP 200LX</text>
+  <text x="135" y="136" text-anchor="middle" fill="#555" font-size="12">serial port (DTE)</text>
+  <text x="50" y="186">pin 3  TxD (out)</text>
+  <text x="50" y="246">pin 2  RxD (in)</text>
+  <text x="50" y="306">pin 5  GND</text>
+
+  <!-- MAX3232 block -->
+  <rect x="370" y="90" width="220" height="250" rx="10" fill="#fff6e0" stroke="#b07d10" stroke-width="2"/>
+  <text x="480" y="118" text-anchor="middle" font-weight="bold">MAX3232 module</text>
+  <text x="480" y="136" text-anchor="middle" fill="#555" font-size="12">RS-232 side  |  TTL side</text>
+  <text x="380" y="186">R1IN</text>  <text x="580" y="186" text-anchor="end">R1OUT</text>
+  <text x="380" y="246">T1OUT</text> <text x="580" y="246" text-anchor="end">T1IN</text>
+  <text x="380" y="306">GND</text>   <text x="580" y="306" text-anchor="end">GND</text>
+  <text x="580" y="330" text-anchor="end">VCC</text>
+  <line x1="480" y1="150" x2="480" y2="320" stroke="#b07d10" stroke-dasharray="4 4"/>
+
+  <!-- ESP32 block -->
+  <rect x="720" y="90" width="210" height="270" rx="10" fill="#e8f3ea" stroke="#2c7a3f" stroke-width="2"/>
+  <text x="825" y="118" text-anchor="middle" font-weight="bold">ESP32 One</text>
+  <text x="825" y="136" text-anchor="middle" fill="#555" font-size="12">40-pin header</text>
+  <text x="740" y="186">pin 7   IO27 (RX)</text>
+  <text x="740" y="246">pin 26  IO22 (TX)</text>
+  <text x="740" y="306">pin 6   GND</text>
+  <text x="740" y="336">pin 1   3V3</text>
+
+  <!-- wires -->
+  <g stroke-width="3" fill="none">
+    <!-- HP TxD -> R1IN -->
+    <line x1="240" y1="181" x2="370" y2="181" stroke="#d9363e"/>
+    <polygon points="362,175 372,181 362,187" fill="#d9363e"/>
+    <!-- R1OUT -> IO27 -->
+    <line x1="590" y1="181" x2="720" y2="181" stroke="#d9363e"/>
+    <polygon points="712,175 722,181 712,187" fill="#d9363e"/>
+    <!-- IO22 -> T1IN -->
+    <line x1="720" y1="241" x2="590" y2="241" stroke="#1f6fd1"/>
+    <polygon points="598,235 588,241 598,247" fill="#1f6fd1"/>
+    <!-- T1OUT -> HP RxD -->
+    <line x1="370" y1="241" x2="240" y2="241" stroke="#1f6fd1"/>
+    <polygon points="248,235 238,241 248,247" fill="#1f6fd1"/>
+    <!-- grounds -->
+    <line x1="240" y1="301" x2="370" y2="301" stroke="#222"/>
+    <line x1="590" y1="301" x2="720" y2="301" stroke="#222"/>
+    <!-- 3V3 -->
+    <line x1="590" y1="331" x2="720" y2="331" stroke="#e08a00"/>
+  </g>
+  <text x="305" y="172" text-anchor="middle" font-size="12" fill="#d9363e">data from HP</text>
+  <text x="655" y="172" text-anchor="middle" font-size="12" fill="#d9363e">→ ESP32 RX</text>
+  <text x="655" y="232" text-anchor="middle" font-size="12" fill="#1f6fd1">ESP32 TX →</text>
+  <text x="305" y="232" text-anchor="middle" font-size="12" fill="#1f6fd1">data to HP</text>
+  <text x="655" y="351" text-anchor="middle" font-size="12" fill="#e08a00">3.3 V (not 5 V!)</text>
+
+  <text x="480" y="392" text-anchor="middle" fill="#555" font-size="12">Optional hardware flow control (AT*FLOW=1): HP pin 7 RTS → MAX3232 R2IN → R2OUT → IO23 (pin 5, CTS);</text>
+  <text x="480" y="410" text-anchor="middle" fill="#555" font-size="12">IO18 (pin 3, RTS) → T2IN → T2OUT → HP pin 8 CTS. If nothing works at first, swap TX and RX - it is harmless.</text>
+</svg>
